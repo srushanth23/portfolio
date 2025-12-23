@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Srushanth Masanpally | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #e50914;
+  --bg: #0b0b0b;
+  --card: #141414;
+  --text: #ffffff;
+  --muted: #b3b3b3;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* Fade animation */
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s ease;
+}
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Layout */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+/* Hero */
+.hero {
+  border-left: 6px solid var(--red);
+  padding-left: 25px;
+  margin-bottom: 80px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  color: var(--red);
+}
+
+.hero h2 {
+  font-size: 22px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.hero p {
+  margin-top: 20px;
+  max-width: 700px;
+  line-height: 1.7;
+}
+
+.links a {
+  display: inline-block;
+  margin-top: 20px;
+  margin-right: 15px;
+  padding: 10px 18px;
+  border: 1px solid var(--red);
+  text-decoration: none;
+  color: white;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+.links a:hover {
+  background: var(--red);
+}
+
+/* Section */
+.section {
+  margin-bottom: 80px;
+}
+
+.section h3 {
+  font-size: 30px;
+  margin-bottom: 30px;
+  border-bottom: 3px solid var(--red);
+  display: inline-block;
+}
+
+/* Project Grid */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 8px;
+  overflow: hidden;
+  transform: scale(1);
+  transition: 0.4s;
+}
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 18px;
+}
+
+.card h4 {
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.tech {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 60px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero fade">
+    <h1>Srushanth Masanpally</h1>
+    <h2>Data Science • AI • Analytics</h2>
+    <p>
+      Data Science undergraduate with hands-on experience in AI, machine learning,
+      and analytics. Passionate about building scalable, real-world solutions using
+      data and intelligent systems.
+    </p>
+    <div class="links">
+      <a href="https://github.com/srushanth23" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/srushanth-masanpally" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section fade">
+    <h3>Featured Projects</h3>
+
+    <div class="projects">
+
+      <div class="card">
+        <img src="images/drowsiness.jpeg" alt="Drowsiness Detection">
+        <div class="card-content">
+          <h4>AI-Driven Drowsiness Detection</h4>
+          <p class="tech">Python • OpenCV • ML</p>
+          <p>
+            Real-time fatigue detection system using eye and facial landmark analysis
+            to trigger alerts and improve road safety.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/face-recognition.jpeg" alt="Face Recognition">
+        <div class="card-content">
+          <h4>Face Recognition (PCA + ANN)</h4>
+          <p class="tech">Python • PCA • Neural Networks</p>
+          <p>
+            Optimized face recognition pipeline using PCA for dimensionality reduction
+            and ANN for accurate classification.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="images/powerbi.jpeg" alt="Power BI Dashboard">
+        <div class="card-content">
+          <h4>Sales Intelligence Dashboards</h4>
+          <p class="tech">Power BI • SQL • Excel</p>
+          <p>
+            Interactive dashboards delivering KPI-driven insights to support faster
+            business decision-making.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section fade">
+    <h3>Certifications</h3>
+    <p>✔ Salesforce Certified Agentforce Specialist (Dec 2025)</p>
+    <p>✔ Oracle Cloud Infrastructure – Generative AI</p>
+    <p>✔ Deloitte Australia – Data Analytics (Forage)</p>
+    <p>✔ OneRoadmap – Data Analyst</p>
+  </div>
+
+  <div class="footer">
+    © Srushanth Masanpally • Portfolio
+  </div>
+
+</div>
+
+<script>
+const fades = document.querySelectorAll('.fade');
+window.addEventListener('scroll', () => {
+  fades.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 100) {
+      el.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
+
